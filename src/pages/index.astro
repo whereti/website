@@ -85,25 +85,29 @@ const entries: { tag: string; title: string; text: string; link?: [string, strin
 ];
 ---
 <Base description="whereti finds any file on your Windows PC as you type: by its name, the text inside it, or what a photo shows. Free, open source, and your files never leave your computer.">
-  <section class="hero">
-    <div class="wrap">
-      <p class="hero-meta mono-label">
-        <span><span class="pin"></span>Free and open source</span>
-        <span>Windows 10 and 11</span>
-        <span class="ver">v{LATEST_VERSION}</span>
-      </p>
-      <h1>Find any file <span class="hl">as you type.</span></h1>
-      <p class="lead">
-        Every file name on your drives and every word inside your documents, searched in a millisecond. Your files
-        never leave your PC.
-      </p>
-      <div class="hero-actions">
-        <DownloadButton />
-        <a class="btn btn-ghost" href="#features">What it does</a>
+  <section class="hero ruled-bg">
+    <div class="wrap sheet">
+      <div class="sheet-margin">
+        <p class="margin-facts"><span><span class="pin"></span>Free and open source</span><span>Windows 10 and 11</span><span class="ver">Version {LATEST_VERSION}</span></p>
+        <p class="name-margin"><Wordmark />: <b>where</b> your <span class="ti-letter">t</span>ext and <span class="ti-letter">i</span>mages are.</p>
       </div>
-      <DirectDownload />
-      <SearchDemo />
-      <p class="name-note"><Wordmark />: <b>where</b> your <span class="ti-letter">t</span>ext and <span class="ti-letter">i</span>mages are.</p>
+      <div class="sheet-main">
+        <h1>Find any file <span class="hl">as you type.</span></h1>
+        <div class="hero-row">
+          <p class="lead">
+            Every file name on your drives and every word inside your documents, searched in a millisecond. Your files
+            never leave your PC.
+          </p>
+          <div class="hero-cta">
+            <div class="hero-actions">
+              <DownloadButton />
+              <a class="more-link" href="#features">What it does ↓</a>
+            </div>
+            <DirectDownload />
+          </div>
+        </div>
+        <SearchDemo />
+      </div>
     </div>
   </section>
 
@@ -126,8 +130,8 @@ const entries: { tag: string; title: string; text: string; link?: [string, strin
 
       <div class="spreads">
         <article class="spread">
+          <div class="divider"><span class="tab">Documents</span></div>
           <div class="spread-copy">
-            <span class="num">One. Documents</span>
             <h3>Inside your documents</h3>
             <p>Type a word you remember and the document comes up, with the line where it appears. Even from a scan or a photo of a receipt.</p>
             <div class="doc-chips" aria-hidden="true">
@@ -143,8 +147,8 @@ const entries: { tag: string; title: string; text: string; link?: [string, strin
         </article>
 
         <article class="spread flip">
+          <div class="divider"><span class="tab">Photos</span></div>
           <div class="spread-copy">
-            <span class="num">Two. Photos</span>
             <h3>Your photos, by place and by what they show</h3>
             <p>
               Type “rome” or “greece” and the photos taken there come up, from the position your phone wrote into them.
@@ -160,8 +164,8 @@ const entries: { tag: string; title: string; text: string; link?: [string, strin
         </article>
 
         <article class="spread">
+          <div class="divider"><span class="tab">Anywhere</span></div>
           <div class="spread-copy">
-            <span class="num">Three. Anywhere</span>
             <h3>From any app</h3>
             <p>One shortcut opens whereti over whatever you are doing. Pick your own in Settings.</p>
           </div>
@@ -189,28 +193,29 @@ const entries: { tag: string; title: string; text: string; link?: [string, strin
     </div>
   </section>
 
-  <section class="sec band" id="download">
+  <section class="sec dl-sec" id="download">
     <div class="wrap">
-      <div class="dl-top">
-        <div>
+      <div class="dl-sheet">
+        <div class="dl-lead">
           <span class="kicker">Download</span>
           <h2>Get <span class="hl">whereti</span></h2>
           <p>One installer, free, signed by Software Hive S.R.L.</p>
         </div>
-        <div class="dl-card">
-          <img src="/icon.svg" alt="" width="56" height="56" />
-          <div>
-            <h3>whereti for Windows</h3>
-            <div class="meta">
-              Version {LATEST_VERSION} · Windows 10 and 11, 64-bit · {INSTALLER_SIZE} · free, MIT license ·
-              <a href={RELEASE_NOTES}>Release notes</a>
+        <div class="dl-get">
+          <div class="dl-app">
+            <img src="/icon.svg" alt="" width="52" height="52" />
+            <div>
+              <h3>whereti for Windows</h3>
+              <div class="meta">
+                Version {LATEST_VERSION} · Windows 10 and 11, 64-bit · {INSTALLER_SIZE} · free, MIT license ·
+                <a href={RELEASE_NOTES}>Release notes</a>
+              </div>
             </div>
           </div>
-          <div class="actions">
-            <a class="btn btn-primary" href={DAPPCDN}><Icon name="download" />Download from dAppCDN</a>
-            <DirectDownload windowsOnly={false} />
-          </div>
+          <a class="btn btn-primary" href={DAPPCDN}><Icon name="download" />Download from dAppCDN</a>
+          <DirectDownload windowsOnly={false} />
         </div>
+        <span class="stamp" aria-hidden="true">Signed · Software Hive</span>
       </div>
 
       {WHATS_NEW.length > 0 && (
@@ -286,12 +291,15 @@ const entries: { tag: string; title: string; text: string; link?: [string, strin
     </div>
   </section>
 
-  <section class="finale">
-    <div class="wrap">
-      <h2>Stop looking <em>for files.</em></h2>
-      <p>Install whereti, press Ctrl+Shift+Space, type the first word that comes to mind.</p>
-      <div class="hero-actions"><DownloadButton /></div>
-      <DirectDownload />
+  <section class="finale ruled-bg">
+    <div class="wrap sheet">
+      <div class="sheet-margin"><p>Ctrl+Shift+Space, then type.</p></div>
+      <div class="sheet-main">
+        <h2>Stop looking <em>for files.</em></h2>
+        <p>Install whereti, press Ctrl+Shift+Space, type the first word that comes to mind.</p>
+        <div class="hero-actions"><DownloadButton /></div>
+        <DirectDownload />
+      </div>
     </div>
   </section>
 </Base>
