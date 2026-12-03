@@ -1,0 +1,203 @@
+---
+// The home page's search box: a real input over a few made-up files (a
+// screenshot would show someone's real files), searched the way whereti
+// searches: names, the words inside documents, photos by place and by what
+// they show, and ext: to keep one file type. It types "invoice" once by
+// itself, unless motion is reduced, and stops as soon as someone types.
+import Icon from "./Icon.astro";
+
+const tries = ["invoice", "30 days", "rome", "dog", "ext:pdf contract"];
+---
+<div class="demo" data-demo>
+  <div class="demo-bar">
+    <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="demo-title"><img src="/icon.svg" alt="" width="14" height="14" />whereti</span>
+    <span class="demo-keys" aria-hidden="true"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd></span>
+  </div>
+  <label class="demo-search">
+    <Icon name="search" />
+    <span class="sr-only">Try a search in sample files</span>
+    <input
+      type="search"
+      data-q
+      value="invoice"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Type a name, a word inside, a place…"
+    />
+  </label>
+  <div class="demo-tries">
+    <span>Try</span>
+    {tries.map((t) => <button type="button" data-try={t}>{t}</button>)}
+  </div>
+  <div class="demo-list" data-list aria-live="polite">
+    <p class="demo-group">Names · 3</p>
+    <div class="row"><span class="ico pdf">PDF</span><span class="txt"><span class="name"><mark>invoice</mark>_electricity_feb.pdf</span><span class="path">C:\Users\Ana\Documents\Bills</span></span><span class="when">today, 09:12</span></div>
+    <div class="row"><span class="ico xls">XLS</span><span class="txt"><span class="name"><mark>Invoice</mark>s 2026.xlsx</span><span class="path">D:\Work\Accounts</span></span><span class="when">yesterday</span></div>
+    <div class="row"><span class="ico dir"></span><span class="txt"><span class="name"><mark>Invoice</mark>s</span><span class="path">C:\Users\Ana\Documents</span></span><span class="when">Mon, 18:40</span></div>
+    <p class="demo-group">Found in contents · 3</p>
+    <div class="row"><span class="ico eml">EML</span><span class="txt"><span class="name">Re: March order.eml</span><span class="snip">…please find the <mark>invoice</mark> attached, due on 15 April…</span></span><span class="when">Mar 28</span></div>
+    <div class="row"><span class="ico doc">DOC</span><span class="txt"><span class="name">Rental contract.docx</span><span class="snip">The tenant pays each <mark>invoice</mark> within 10 days…</span></span><span class="when">Jan 9</span></div>
+    <div class="row"><span class="ico eml">EML</span><span class="txt"><span class="name">Re: Payment terms.eml</span><span class="snip">…pay in 30 days from the <mark>invoice</mark> date…</span></span><span class="when">Apr 2</span></div>
+  </div>
+  <p class="demo-foot">
+    <span class="dot"></span><span data-status>6 results</span>
+    <span class="demo-note">Sample files. On your PC, whereti searches every file on your drives.</span>
+  </p>
+</div>
+
+<script>
+  type File = {
+    k: string; // badge: pdf, doc, xls, ppt, eml, txt, img, zip, dir
+    name: string;
+    path: string;
+    when: string;
+    text?: string; // words inside
+    place?: string; // where a photo was taken
+    shows?: string; // what a photo shows
+  };
+
+  const files: File[] = [
+    { k: "pdf", name: "invoice_electricity_feb.pdf", path: "C:\\Users\\Ana\\Documents\\Bills", when: "today, 09:12" },
+    { k: "xls", name: "Invoices 2026.xlsx", path: "D:\\Work\\Accounts", when: "yesterday" },
+    { k: "dir", name: "Invoices", path: "C:\\Users\\Ana\\Documents", when: "Mon, 18:40" },
+    { k: "eml", name: "Re: March order.eml", path: "Outlook\\Inbox", when: "Mar 28", text: "Hello, please find the invoice attached, due on 15 April. Thank you for the order." },
+    { k: "doc", name: "Rental contract.docx", path: "C:\\Users\\Ana\\Documents\\Home", when: "Jan 9", text: "The tenant pays each invoice within 10 days. This contract ends on 31 December." },
+    { k: "eml", name: "Re: Payment terms.eml", path: "Outlook\\Work", when: "Apr 2", text: "We can pay in 30 days from the invoice date, as agreed." },
+    { k: "pdf", name: "Apartment lease.pdf", path: "C:\\Users\\Ana\\Documents\\Home", when: "Feb 11", text: "The deposit is returned within 30 days after the keys are handed back. The contract renews each year." },
+    { k: "doc", name: "Warranty card.docx", path: "D:\\Scans", when: "2024", text: "Returns are accepted for 30 days with the receipt." },
+    { k: "pdf", name: "Contract car insurance.pdf", path: "C:\\Users\\Ana\\Documents\\Car", when: "Oct 3" },
+    { k: "pdf", name: "Work contract signed.pdf", path: "D:\\Work\\HR", when: "2024" },
+    { k: "pdf", name: "Phone plan terms.pdf", path: "C:\\Users\\Ana\\Downloads", when: "Jun 5", text: "You can cancel the contract at any time, with 30 days notice." },
+    { k: "doc", name: "Offer for Maria.docx", path: "D:\\Work\\Offers", when: "just now", text: "The price in this offer is valid for 30 days from today." },
+    { k: "pdf", name: "Boarding pass.pdf", path: "C:\\Users\\Ana\\Downloads", when: "1 h", text: "Flight to Rome, gate B12, boarding at 06:40." },
+    { k: "dir", name: "Holiday photos 2025", path: "D:\\Pictures", when: "Aug 30" },
+    { k: "img", name: "IMG_2041.jpg", path: "D:\\Pictures\\Holiday photos 2025", when: "Aug 12", place: "Rome, Italy", shows: "fountain, crowd" },
+    { k: "img", name: "IMG_2077.jpg", path: "D:\\Pictures\\Holiday photos 2025", when: "Aug 13", place: "Rome, Italy", shows: "pizza, table" },
+    { k: "img", name: "IMG_3310.heic", path: "D:\\Pictures\\Phone", when: "Jul 21", place: "Naxos, Greece", shows: "beach, sea, dog" },
+    { k: "img", name: "PXL_0412.jpg", path: "D:\\Pictures\\Phone", when: "Jan 6", place: "Brașov, Romania", shows: "dog, snow" },
+    { k: "ppt", name: "Family album.pptx", path: "C:\\Users\\Ana\\Desktop", when: "Sep 14", text: "The best holiday photos from the island, with the dog on the beach, slide 4." },
+    { k: "xls", name: "Budget October.xlsx", path: "D:\\Work\\Accounts", when: "2 min" },
+    { k: "txt", name: "to do.txt", path: "C:\\Users\\Ana\\Desktop", when: "Tue", text: "Call the bank about the invoice. Book the dog's vet visit." },
+    { k: "zip", name: "Taxes 2024.zip", path: "D:\\Archive", when: "2025" },
+  ];
+
+  const demo = document.querySelector<HTMLElement>("[data-demo]");
+  if (demo) {
+    const input = demo.querySelector<HTMLInputElement>("[data-q]")!;
+    const list = demo.querySelector<HTMLElement>("[data-list]")!;
+    const status = demo.querySelector<HTMLElement>("[data-status]")!;
+
+    // Capitals and accents do not matter, as in whereti.
+    const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    // Marks each word; the folded text keeps the same length for these names.
+    const mark = (s: string, words: string[]) => {
+      const f = fold(s);
+      const hit = new Array(s.length).fill(false);
+      for (const w of words) {
+        if (!w) continue;
+        for (let i = f.indexOf(w); i >= 0; i = f.indexOf(w, i + 1)) hit.fill(true, i, i + w.length);
+      }
+      let out = "";
+      let open = false;
+      for (let i = 0; i < s.length; i++) {
+        if (hit[i] !== open) {
+          out += open ? "</mark>" : "<mark>";
+          open = hit[i];
+        }
+        out += esc(s[i]);
+      }
+      return out + (open ? "</mark>" : "");
+    };
+    // A short piece of text around the first word found.
+    const snippet = (text: string, words: string[]) => {
+      const f = fold(text);
+      const at = Math.min(...words.map((w) => f.indexOf(w)).filter((i) => i >= 0));
+      const start = Math.max(0, text.lastIndexOf(" ", Math.max(0, at - 28)) + 1);
+      const end = Math.min(text.length, at + 60);
+      const cut = text.slice(start, end);
+      return (start > 0 ? "…" : "") + mark(cut, words) + (end < text.length ? "…" : "");
+    };
+    const badge = (k: string) => `<span class="ico ${k}">${k === "dir" ? "" : k.toUpperCase()}</span>`;
+    const row = (f: File, sub: string, i: number, snip = false) =>
+      `<div class="row" style="animation-delay:${i * 30}ms">${badge(f.k)}<span class="txt"><span class="name">${f.name}</span><span class="${
+        snip ? "snip" : "path"
+      }">${sub}</span></span><span class="when">${f.when}</span></div>`;
+
+    const search = (q: string, animate = true) => {
+      list.classList.toggle("anim", animate);
+      const parts = fold(q).trim().split(/\s+/).filter(Boolean);
+      const ext = parts.filter((p) => p.startsWith("ext:")).map((p) => p.slice(4)).filter(Boolean);
+      const words = parts.filter((p) => !p.startsWith("ext:"));
+      const phrase = words.join(" ");
+      const pool = ext.length ? files.filter((f) => ext.some((e) => fold(f.name).endsWith("." + e))) : files;
+
+      if (!words.length && !ext.length) {
+        list.innerHTML = `<p class="demo-empty">Type anything: a piece of a name, a word inside a document, a place.</p>`;
+        status.textContent = "Waiting for you";
+        return;
+      }
+      const all = (s: string) => words.every((w) => fold(s).includes(w));
+      const names = pool.filter((f) => all(f.name));
+      const inText = pool.filter((f) => f.text && !names.includes(f) && words.length && (fold(f.text).includes(phrase) || all(f.text)));
+      const photos = pool.filter(
+        (f) => (f.place || f.shows) && !names.includes(f) && words.length && words.every((w) => fold(`${f.place} ${f.shows}`).includes(w)),
+      );
+
+      let html = "";
+      let i = 0;
+      if (names.length) {
+        html += `<p class="demo-group">Names · ${names.length}</p>`;
+        html += names.map((f) => row({ ...f, name: mark(f.name, words) }, esc(f.path), i++)).join("");
+      }
+      if (photos.length) {
+        html += `<p class="demo-group">Photos · ${photos.length}</p>`;
+        html += photos
+          .map((f) => row({ ...f, name: esc(f.name) }, `Taken in ${mark(f.place!, words)} · shows ${mark(f.shows!, words)}`, i++, true))
+          .join("");
+      }
+      if (inText.length) {
+        html += `<p class="demo-group">Found in contents · ${inText.length}</p>`;
+        html += inText.map((f) => row({ ...f, name: esc(f.name) }, snippet(f.text!, words.length ? [phrase, ...words] : []), i++, true)).join("");
+      }
+      const n = names.length + photos.length + inText.length;
+      list.innerHTML = n ? html : `<p class="demo-empty">Nothing in these sample files. On your PC, whereti would look through all of yours.</p>`;
+      status.textContent = n === 1 ? "1 result" : `${n} results`;
+    };
+
+    let typing = 0; // the self-typing stops when this changes
+    const typeIn = async (q: string) => {
+      const me = ++typing;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        input.value = q;
+        search(q);
+        return;
+      }
+      for (let k = input.value.length; k >= 0; k--) {
+        if (me !== typing) return;
+        input.value = input.value.slice(0, k);
+        await new Promise((r) => setTimeout(r, 18));
+      }
+      for (let k = 1; k <= q.length; k++) {
+        if (me !== typing) return;
+        input.value = q.slice(0, k);
+        search(input.value);
+        await new Promise((r) => setTimeout(r, 60 + Math.random() * 50));
+      }
+    };
+
+    input.addEventListener("input", () => {
+      typing++;
+      search(input.value);
+    });
+    demo.querySelectorAll<HTMLButtonElement>("[data-try]").forEach((b) =>
+      b.addEventListener("click", () => {
+        typeIn(b.dataset.try!);
+        input.focus({ preventScroll: true });
+      }),
+    );
+    search(input.value, false);
+  }
+</script>

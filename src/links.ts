@@ -27,6 +27,7 @@ export const CONTACT = "contact@softwarehive.ro";
 export const SECURITY = "contact@softwarehive.ro";
 export const COMPANY_EMAIL = "contact@softwarehive.ro";
 export const SILENTSILO = "https://silentsilo.com";
+export const MQKIT = "https://mqkit.com";
 
 /** whereti on dAppCDN, the author's CDN: the same signed installer as the
  *  GitHub release, on a page with its versions. */

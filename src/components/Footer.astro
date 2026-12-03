@@ -1,9 +1,10 @@
 ---
 import Wordmark from "./Wordmark.astro";
-import { REPO, CONTACT, SECURITY, DOWNLOAD_INFO, RELEASE_NOTES, SILENTSILO } from "../links";
+import { REPO, CONTACT, SECURITY, DOWNLOAD_INFO, RELEASE_NOTES, SILENTSILO, MQKIT } from "../links";
 ---
 <footer class="site-footer">
   <div class="wrap">
+    <p class="footer-motto">Where your text <em>and images are.</em></p>
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/"><img src="/icon.svg" alt="" width="26" height="26" /><Wordmark /></a>
@@ -38,7 +39,7 @@ import { REPO, CONTACT, SECURITY, DOWNLOAD_INFO, RELEASE_NOTES, SILENTSILO } fro
       </div>
     </div>
     <div class="footer-bottom">
-      <p>Software Hive S.R.L., Romania · MIT · Also from us: <a href={SILENTSILO}>SilentSilo</a></p>
+      <p>Software Hive S.R.L., Romania · MIT · Also from us: <a href={SILENTSILO}>SilentSilo</a>, an encrypted vault, and <a href={MQKIT}>MQKit</a>, a file converter that works offline</p>
       <p>
         Microsoft, Windows, Word, Excel, PowerPoint and Outlook are trademarks of Microsoft Corporation. whereti is
         not affiliated with, sponsored or endorsed by Microsoft or by any other company named on this site.
