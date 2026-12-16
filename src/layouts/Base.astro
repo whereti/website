@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE, REPO, LATEST_VERSION } from "../links";
+import { SITE, REPO, LATEST_VERSION, CONTACT, DAPPCDN, LATEST_INSTALLER } from "../links";
 
 interface Props {
   /** Short page title; the home page passes none. */
@@ -38,19 +38,83 @@ const withToc = prose && toc && sections.length >= 3;
 const fullTitle = title ? `${title} · whereti` : "whereti: find any file by name, text or image";
 const canonical = new URL(Astro.url.pathname, SITE).href;
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "whereti",
-  applicationCategory: "UtilitiesApplication",
-  operatingSystem: "Windows 10, Windows 11",
-  softwareVersion: LATEST_VERSION,
-  license: "https://opensource.org/licenses/MIT",
-  url: SITE,
-  codeRepository: REPO,
-  offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
-  publisher: { "@type": "Organization", name: "Software Hive S.R.L." },
-};
+// What the site is about, for search engines and AI tools: the company (as in
+// the legal notice), the website, the app, and on /faq/ the questions.
+const ORG = `${SITE}/#org`;
+const graph: Record<string, unknown>[] = [
+  {
+    "@type": "Organization",
+    "@id": ORG,
+    name: "Software Hive S.R.L.",
+    legalName: "SOFTWARE HIVE S.R.L.",
+    url: "https://softwarehive.ro",
+    email: CONTACT,
+    vatID: "RO54366095",
+    identifier: "J2026020677006",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Str. Zorilor 23, Sat Voicești",
+      postalCode: "247745",
+      addressRegion: "Vâlcea",
+      addressCountry: "RO",
+    },
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT, availableLanguage: ["en", "ro"] },
+    sameAs: ["https://softwarehive.ro", "https://github.com/whereti"],
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${SITE}/#website`,
+    name: "whereti",
+    url: `${SITE}/`,
+    inLanguage: "en",
+    publisher: { "@id": ORG },
+  },
+  {
+    "@type": "SoftwareApplication",
+    "@id": `${SITE}/#app`,
+    name: "whereti",
+    description: "Finds any file on a Windows PC as you type: by its name, the text inside it, or what a photo shows.",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows 10, Windows 11",
+    softwareVersion: LATEST_VERSION,
+    license: "https://opensource.org/licenses/MIT",
+    url: `${SITE}/`,
+    image: `${SITE}/icon-180.png`,
+    downloadUrl: [DAPPCDN, LATEST_INSTALLER],
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+    publisher: { "@id": ORG },
+    author: { "@id": ORG },
+    sameAs: [REPO, DAPPCDN],
+  },
+];
+
+// The questions page: each question with its answer, as plain text.
+const plain = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,:;!?)])/g, "$1")
+    .trim();
+const faq = [...body.matchAll(/<details[^>]*class="qa"[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<div class="a"[^>]*>([\s\S]*?)<\/div>\s*<\/details>/g)];
+if (faq.length) {
+  graph.push({
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    mainEntity: faq.map((m) => ({
+      "@type": "Question",
+      name: plain(m[1]),
+      acceptedAnswer: { "@type": "Answer", text: plain(m[2]) },
+    })),
+  });
+}
+const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 
 // Before the first paint: the saved theme, else the system's. Picking the
 // system's theme again forgets the choice (as on silentsilo.com).

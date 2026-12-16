@@ -12,6 +12,8 @@ RUN npm ci
 
 # -- Stage 2: build --
 FROM node:22-alpine AS builder
+# git: the sitemap's lastmod dates come from each page's last commit.
+RUN apk add --no-cache git
 WORKDIR /app
 ENV ASTRO_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules

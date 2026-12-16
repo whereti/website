@@ -1,4 +1,9 @@
+# Every crawler is welcome, AI ones included: whereti is free, and people
+# ask AI tools which search tool to use. Content-Signal (contentsignals.org)
+# says how what is read here may be used: in search results, as input to an
+# answer, and for training.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://whereti.com/sitemap.xml
