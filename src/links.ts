@@ -6,7 +6,7 @@
 export const SITE = "https://whereti.com";
 export const REPO = "https://github.com/whereti/app";
 
-export const LATEST_VERSION = "1.3.0";
+export const LATEST_VERSION = "1.4.0";
 export const LATEST_TAG = `v${LATEST_VERSION}`;
 export const RELEASE_NOTES = `${REPO}/releases/tag/${LATEST_TAG}`;
 export const ALL_RELEASES = `${REPO}/releases`;
@@ -14,8 +14,8 @@ export const LATEST_INSTALLER_NAME = `whereti-setup-${LATEST_VERSION}.exe`;
 // by tag, not releases/latest: the link names the exact file the SHA-256 is for
 export const LATEST_INSTALLER = `${REPO}/releases/download/${LATEST_TAG}/${LATEST_INSTALLER_NAME}`;
 /** From scripts\package.ps1 -Release output; empty until the first release. */
-export const INSTALLER_SHA256 = "77ae449ce431d0d11e4a130787ca481e85436930a80371760151010b4f4f9e4e";
-export const INSTALLER_SIZE = "35 MB";
+export const INSTALLER_SHA256 = "0a3824d1564a9004718dda83b257334f2cd4e1ace849d37c6d7e382b3ebd5cc5";
+export const INSTALLER_SIZE = "36 MB";
 /** What is new in LATEST_VERSION, a few short lines: shown beside the
  *  download, where the app's note about a new version leads. */
 export const WHATS_NEW: string[] = [
