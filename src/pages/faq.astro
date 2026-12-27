@@ -275,6 +275,10 @@ import { CONTACT, REPO } from "../links";
         <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> copies its path.
       </p>
       <p>
+        For several files at once, hold <kbd>Shift</kbd> with the arrows or a click, or <kbd>Ctrl</kbd> with a click. Then
+        open, copy, delete, drag or right-click them together, as in Explorer.
+      </p>
+      <p>
         <kbd>Delete</kbd> works only when you are in the list (you moved with the arrows or clicked, or the window just
         opened with an empty search box), so it never eats a letter you meant to erase, and holding it down to clear the
         box never goes on to the files. A network drive has no Recycle Bin: there whereti asks
@@ -332,6 +336,21 @@ import { CONTACT, REPO } from "../links";
       </p>
     </div>
   </details>
+  <details class="qa" id="unplugged">
+    <summary>What happens to the files on a drive I unplug?</summary>
+    <div class="a">
+      <p>
+        whereti remembers them. They stay in the results, in grey, with the drive they are on, so you can tell which
+        backup disk has a file without connecting them one by one. To open such a file, connect its drive. When the drive
+        is back, everything on it is found at once, and only documents that changed are read again.
+      </p>
+      <p>
+        If you would rather not see them, turn off “Files on drives that are not connected” in Settings, Search, “Drives”:
+        they are still remembered, only not shown. Windows cannot be asked who may open files on a drive that is not
+        there, so only accounts that are administrators of the PC see them.
+      </p>
+    </div>
+  </details>
   <details class="qa" id="usb">
     <summary>Can I still remove a USB stick safely?</summary>
     <div class="a">
@@ -364,7 +383,8 @@ import { CONTACT, REPO } from "../links";
     <summary>How do updates work?</summary>
     <div class="a">
     <p>
-        Once a day whereti looks at whereti.com for a newer version. When there is one, it says so above the results and
+        Once a day whereti looks at whereti.com for a newer version, or at the site's public copy on GitHub when
+        whereti.com does not answer. When there is one, it says so above the results and
         in Settings, About; “Get the latest version” opens the <a href="/#download">download</a> here, and “In a week” puts it off.
         Since 1.3 whereti downloads and installs nothing by itself, for security among other reasons: a program that can
         replace itself from the internet is one more way in. Run the new installer over the version you have. It keeps your
@@ -390,7 +410,8 @@ import { CONTACT, REPO } from "../links";
     <p>
         Your files, their names, your photos and your searches never leave your PC. whereti makes two kinds of request, and
         sends nothing about you in either: the update check, at most once a day, which reads a public file on whereti.com
-        and sends nothing at all, not even its version (you can turn it off in Settings, General); and, only if
+        (or on GitHub, when the site does not answer) and sends nothing at all, not even its version (you can turn it off
+        in Settings, General); and, only if
         you turn on recognizing objects and animals in photos or search by meaning, one download of each model from
         Hugging Face. See the
         <a href="/privacy/">privacy page</a> for every detail.

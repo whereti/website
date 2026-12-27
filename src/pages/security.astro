@@ -31,7 +31,8 @@ import { SECURITY, REPO, INSTALLER_SHA256, LATEST_INSTALLER_NAME, DAPPCDN } from
     <li>
       <strong>Almost no network.</strong> The document reader and the installer never connect to anything. The service
       only downloads the photo or meaning model, once each, if you turn them on, and checks them by SHA-256. The search
-      window reads a public file on whereti.com at most once a day, sending nothing, and reads the names in
+      window reads a public file on whereti.com (or its copy on GitHub, when the site does not answer) at most once a day,
+      sending nothing, and reads the names in
       network folders only if you add some.
     </li>
     <li>
@@ -49,14 +50,15 @@ import { SECURITY, REPO, INSTALLER_SHA256, LATEST_INSTALLER_NAME, DAPPCDN } from
       file's name only if your account may open the folder it is in, and a document's words only if your account may
       read the document, so another account's files stay as private as they are in Explorer. The same goes for what
       whereti read from a file, such as a document's author or the camera of a photo, and for the number of results.
+      Windows cannot be asked about files on a drive that is not connected: only administrators' accounts see those.
       Only an administrator's account can change what whereti indexes and reads.
     </li>
     <li>
       <strong>Documents are read apart.</strong> PDF and Office files are complex, and a damaged or crafted one can crash
       the program reading it. whereti reads them in a separate short-lived process with time and memory limits, so the
       worst case is one document skipped. Outlook .pst files are read there too, handed over by the
-      service. Before it reads anything, that process gives up its rights: it cannot write files, touch other programs
-      or use the network, so even a document crafted to take it over gets nowhere.
+      service. Before it reads anything, that process gives up its rights: it cannot write files, touch other programs,
+      see the screen or the clipboard, or use the network, so even a document crafted to take it over gets nowhere.
     </li>
     <li><strong>Nothing runs from your files.</strong> whereti reads documents as text. It never runs macros or scripts in them.</li>
     <li><strong>Written in Rust,</strong> which rules out whole families of memory bugs.</li>

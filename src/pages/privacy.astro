@@ -20,7 +20,9 @@ import { CONTACT, COMPANY_EMAIL } from "../links";
     <li>
       <strong>The update check, at most once a day.</strong> whereti reads <code>https://whereti.com/latest.json</code>,
       a public file with the latest version number. Nothing is sent: not its version, no identifier, no cookie, nothing
-      about your files, and this website keeps no log of it. The time of each check is saved before it goes out, so
+      about your files, and this website keeps no log of it. If whereti.com does not answer, the same file is read from
+      this site's public code on GitHub (<code>raw.githubusercontent.com/whereti/website</code>); GitHub sees that request
+      like any download. The time of each check is saved before it goes out, so
       restarting the PC or the app never makes a second one that day. whereti downloads nothing else: a new version is
       downloaded by you, from this site. You can turn the check off in Settings, General; then whereti sends nothing at
       all.
@@ -65,7 +67,8 @@ import { CONTACT, COMPANY_EMAIL } from "../links";
       <strong>The index</strong> of file names and document words, in <code>%ProgramData%\whereti</code>. Windows lets
       only itself and administrators read it, because it lists every file on the PC. With search by meaning on, the
       meaning of each document, kept as numbers, sits beside it. So does the list of drives whereti has seen (their
-      name, letter and size) and the ones you left out.
+      name, letter and size) and the ones you left out. The files of a drive you unplug stay in the index until you leave
+      that drive out.
     </li>
     <li>
       <strong>Your settings</strong> (language, theme, shortcut, folders to skip) in

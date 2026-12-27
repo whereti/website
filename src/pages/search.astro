@@ -125,6 +125,12 @@ import Base from "../layouts/Base.astro";
     the cloud are never read.
   </p>
 
+  <h2 id="unread">Documents it could not read</h2>
+  <p>
+    <code>unread:</code> lists the documents whose text whereti could not read: damaged, protected by a password, or too
+    large. They are still found by name. Settings, Search says how many there are.
+  </p>
+
   <h2 id="combine">Together</h2>
   <p>
     Everything combines: <code>invoice ext:pdf dm:thisyear</code>, <code>loc:greece dm:2025-08</code>,
@@ -153,12 +159,14 @@ import Base from "../layouts/Base.astro";
         <tr><td><kbd>↑</kbd> in an empty box</td><td>Brings back your past searches.</td></tr>
         <tr><td><kbd>Enter</kbd></td><td>Opens the file, folder, app or Windows setting.</td></tr>
         <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Shows the file in its folder, in Explorer.</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Shift</kbd> or <kbd>Ctrl</kbd>+click</td><td>Select several results, to open, copy, delete or drag them together.</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>6</kbd></td><td>Pick the tab: All, Documents, Images, Audio, Video, Folders.</td></tr>
         <tr><td><kbd>Tab</kbd></td><td>Shows or hides the preview.</td></tr>
         <tr><td><kbd>F2</kbd></td><td>Renames the file, in a box like Explorer's.</td></tr>
         <tr><td><kbd>Delete</kbd></td><td>Moves the file to the Recycle Bin, when you are in the list (you moved with the arrows or clicked, or the window just opened with an empty box). On a network drive, which has no Recycle Bin, whereti asks first and deletes for good.</td></tr>
         <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Copies the file itself: paste it into a folder, an e-mail or a chat. With text selected in the preview, that text.</td></tr>
         <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>Copies the path.</td></tr>
-        <tr><td><kbd>Shift</kbd>+<kbd>F10</kbd></td><td>The usual right-click menu of Explorer.</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>F10</kbd> or the Menu key</td><td>The usual right-click menu of Explorer.</td></tr>
         <tr><td><kbd>F1</kbd></td><td>The list of search commands.</td></tr>
         <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Settings.</td></tr>
         <tr><td><kbd>Esc</kbd></td><td>Clears the search; with nothing typed, hides whereti.</td></tr>
