@@ -19,8 +19,10 @@ export const INSTALLER_SIZE = "35 MB";
 /** What is new in LATEST_VERSION, a few short lines: shown beside the
  *  download, where the app's note about a new version leads. */
 export const WHATS_NEW: string[] = [
-  "No more automatic updates: for security, among other reasons, whereti now only tells you when a new version is out, and you download it here. It downloads and installs nothing by itself.",
-  "After an update, whereti is back next to the clock by itself.",
+  "Files on drives you unplug stay in the results, in grey, with the drive they are on. Settings can hide them.",
+  "Select several results at once, to open, copy, delete or drag them together.",
+  "The preview's text can be selected, the window opens where you left it, and unread: lists the documents that could not be read.",
+  "Fixes: reading documents no longer stops for hours after the PC sleeps, and an update is put in place whole or not at all.",
 ];
 
 export const CONTACT = "contact@softwarehive.ro";
